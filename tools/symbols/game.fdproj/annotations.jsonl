@@ -290,6 +290,8 @@
 {"class":"0x1466d1d50","name":"rage::ptxu_Collision","by":"names.py","note":"inferred: its virtual method 5 returns the type name \"ptxu_Collision\", as 29 other classes' do with theirs"}
 {"class":"0x1466d1e90","name":"rage::ptxu_Dampening","by":"names.py","note":"inferred: its virtual method 5 returns the type name \"ptxu_Dampening\", as 29 other classes' do with theirs"}
 {"class":"0x146306770","name":"rage::ptxu_FogVolume","by":"names.py","note":"inferred: its virtual method 5 returns the type name \"ptxu_FogVolume\", as 29 other classes' do with theirs"}
+{"class":"0x146402780","name":"Fly","by":"names.py","note":"inferred: its virtual method 10 returns the type name \"Fly\", as 17 other classes' do with theirs"}
+{"class":"0x14640a7d0","name":"Run","by":"names.py","note":"inferred: its virtual method 10 returns the type name \"Run\", as 17 other classes' do with theirs"}
 {"class":"0x14673fbf0","name":"NetStatusEvent","by":"names.py","note":"inferred: its virtual method 25 returns the type name \"NetStatusEvent\", as 2 other classes' do with theirs"}
 {"class":"0x14673d360","name":"Event","by":"names.py","note":"inferred: its virtual method 25 returns the type name \"Event\", as 2 other classes' do with theirs"}
 {"class":"0x146740c60","name":"TimerEvent","by":"names.py","note":"inferred: its virtual method 25 returns the type name \"TimerEvent\", as 2 other classes' do with theirs"}

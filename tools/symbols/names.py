@@ -87,7 +87,7 @@ class Bodies:
 
 
 VERB_RE = re.compile(r"^(?:Get|Set|Is|Has|Can|Do|Add|Remove|Update|Create|Delete|Find|On|Send|Query|Load|Save)[A-Z]")
-TYPE_RE = re.compile(r"^\S.*\bclass_([0-9a-f]+)(?:::|__)vf(\d+)\(void\)\n\{\n    return (?:\(\w+(?: \*)?\))?\"([A-Za-z][A-Za-z0-9_]{3,48})\";\n\}", re.M)
+TYPE_RE = re.compile(r"^\S.*\bclass_([0-9a-f]+)(?:::|__)vf(\d+)\(void\)\n\{\n    return (?:\(\w+(?: \*)?\))?\"([A-Za-z][A-Za-z0-9_]{2,48})\";\n\}", re.M)
 
 
 def type_name_classes():
