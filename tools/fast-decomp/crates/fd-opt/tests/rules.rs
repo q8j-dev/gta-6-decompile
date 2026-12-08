@@ -847,6 +847,18 @@ fn equality_through_arithmetic() {
     kept(
         "v0:64 = entryreg r1; v1:64 = const 5; v2:64 = add v0, v1; v3:64 = const 7; v4:1 = ult v2, v3; return [zf=v4]",
     );
+    // A memory read-modify-write keeps its zero test on the stored result so compilers can
+    // fold it back into `dec [mem]; jz` / `add [mem], k; jz`.
+    rule(
+        "v0:64 = entryreg r1; v1:32 = load v0; v2:32 = const 1; v3:32 = sub v1, v2; store v0, v3; v4:32 = const 0; v5:1 = eq v3, v4; return [zf=v5]",
+        "v0:64 = entryreg r1; v1:32 = load v0; v2:32 = const 0xffffffff; v3:32 = add v1, v2; store v0, v3; v4:32 = const 0; v5:1 = eq v3, v4; return [zf=v5]",
+    );
+    kept(
+        "v0:64 = entryreg r1; v1:32 = load v0; v2:32 = const 4; v3:32 = add v1, v2; store v0, v3; v4:32 = const 0; v5:1 = ne v3, v4; return [zf=v5]",
+    );
+    kept(
+        "v0:64 = entryreg r1; v1:64 = entryreg r2; v2:32 = trunc v1; v3:32 = load v0; v4:32 = sub v3, v2; store v0, v4; v5:32 = const 0; v6:1 = eq v4, v5; return [zf=v6]",
+    );
     // (x & sign) == 0 is the sign test.
     rule(
         "v0:64 = entryreg r1; v1:64 = const 0x8000000000000000; v2:64 = and v0, v1; v3:64 = const 0; v4:1 = ne v2, v3; return [zf=v4]",

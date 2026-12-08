@@ -184,7 +184,7 @@ becomes strict (`x <=u 9` is `x <u 10`).
 | `cc(x, x)` → constant; `x <u 0`, `x >=u 0`, `x >u max`, `x <s min`, … → constant; `x <u 1` → `x == 0`; `x >u 0` → `x != 0` | |
 | `cc(zext a, zext b)` → `cc'(a, b)`; `cc(sext a, sext b)` → `cc(a, b)` | same source width; a signed predicate on zero extensions becomes the unsigned one |
 | `cc(zext x, c)`, `cc(sext x, c)` → the comparison at the width of `x` | `c` is a value the extension can produce; otherwise the result is a constant (for `sext`: `eq`/`ne` only) |
-| `(x - y) == 0`, `(x ^ y) == 0` → `x == y`; `(x + k) == c` → `x == c - k`; `(x ^ k) == c` → `x == c ^ k`; `(x & sign) == 0` → `x >=s 0` | `eq` and `ne` only |
+| `(x - y) == 0`, `(x ^ y) == 0` → `x == y`; `(x + k) == c` → `x == c - k`; `(x ^ k) == c` → `x == c ^ k`; `(x & sign) == 0` → `x >=s 0` | `eq` and `ne` only; not `(x - y) == 0` nor `(x + k) == 0` when `x` is a load and the result is stored to the address it was loaded from: the zero test stays on the stored value (`x - 1`, store, `== 0`), which compiles to `dec [mem]; jz` |
 | a comparison decided by known bits: a bit known to differ (`eq`/`ne`); disjoint unsigned ranges; signed when both sign bits are known | |
 | 1-bit `x != 0`, `x == 1` → `x`; `x == 0`, `x != 1` → `not x`; `x != y` → `x ^ y`; `x == y` → `not (x ^ y)` | |
 | `not (icmp cc a, b)` → the inverse predicate; same for `fcmp` | |

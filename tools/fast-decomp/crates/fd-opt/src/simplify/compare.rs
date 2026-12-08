@@ -204,7 +204,9 @@ impl Simplifier<'_> {
             // (x - y) == 0, (x ^ y) == 0
             if self.is_zero(b) {
                 for op in [Op::Sub, Op::Xor] {
-                    if let Some((x, y)) = self.binary(a, op) {
+                    if let Some((x, y)) = self.binary(a, op)
+                        && !(op == Op::Sub && self.is_memory_rmw(a, x))
+                    {
                         return Self::icmp(cc, x, y);
                     }
                 }
@@ -255,7 +257,9 @@ impl Simplifier<'_> {
         }
         if equality {
             // (x + k) == c, (x ^ k) == c
-            if let Some((x, k)) = self.binary_const(a, Op::Add) {
+            if let Some((x, k)) = self.binary_const(a, Op::Add)
+                && !(c == 0 && self.is_memory_rmw(a, x))
+            {
                 let moved = self.make_const(inst, ty, c.wrapping_sub(k) & m);
                 return Self::icmp(cc, x, moved);
             }
@@ -276,6 +280,18 @@ impl Simplifier<'_> {
             return rewrite;
         }
         self.comparison_by_range(cc, a, b, w)
+    }
+
+    fn is_memory_rmw(&self, value: Inst, loaded: Inst) -> bool {
+        let Some(addr) = self.unary(loaded, Op::Load) else {
+            return false;
+        };
+        self.s.uses.users(value).any(|user| {
+            self.func.inst(user).op == Op::Store && {
+                let args = self.func.args(user);
+                args[0] == addr && args[1] == value
+            }
+        })
     }
 
     /// `cc(ext(x), c)`: the comparison at the width of `x`, or its constant result when `c` is
