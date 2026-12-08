@@ -14,7 +14,7 @@ import diff
 import pefile
 
 ROOT = pipeline.ROOT
-BIN = os.path.join(ROOT, "toolchain", "LLVM-19.1.7-macOS-ARM64", "bin")
+BIN = pipeline.LLVM_BIN
 SRC_REL = "linker/import_thunks.c"
 TAIL_REL = "linker/import_tail_calls.c"
 

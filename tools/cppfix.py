@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fdc
 import pipeline
 
 ROOT = pipeline.ROOT
-LINE_RE = re.compile(r"^(?P<file>[^:\n]+):(?P<line>\d+):(?P<col>\d+):(?P<ranges>(?:\{\d+:\d+-\d+:\d+\})*):? (?P<kind>error|note): (?P<msg>.*)$", re.M)
+LINE_RE = re.compile(r"^(?P<file>(?:[A-Za-z]:)?[^:\n]+):(?P<line>\d+):(?P<col>\d+):(?P<ranges>(?:\{\d+:\d+-\d+:\d+\})*):? (?P<kind>error|note): (?P<msg>.*)$", re.M)
 FIELD_TYPES = {"8": "uint8_t", "16": "uint16_u", "32": "uint32_u", "64": "uint64_u", "128": "uint128_u", "f32": "float_u", "f64": "double_u"}
 REGS_CALL = "((__regs_t (*)(FD_ANYARGS))"
 RANGE_RE = re.compile(r"\{(\d+):(\d+)-(\d+):(\d+)\}")

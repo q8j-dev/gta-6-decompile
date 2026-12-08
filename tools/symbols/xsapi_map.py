@@ -7,8 +7,10 @@ import subprocess
 import collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools", "fdc"))
+import pipeline
 
-BIN = os.path.join(ROOT, "toolchain", "LLVM-19.1.7-macOS-ARM64", "bin")
+BIN = pipeline.LLVM_BIN
 LIB = glob.glob(os.path.join(ROOT, "toolchain", "*GDKX", "Microsoft GDK", "*", "windows", "lib", "x64", "Microsoft.Xbox.Services.143.C.lib"))
 OBJDIR = os.path.join(ROOT, "build", "xsapi_objs")
 SYM = os.path.join(ROOT, "tools", "symbols")

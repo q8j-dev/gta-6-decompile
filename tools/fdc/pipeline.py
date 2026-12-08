@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+import glob
 import json
 import mmap
 import time
@@ -19,7 +20,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 EXE = os.path.join(ROOT, "executable", "game_scarlett_master.exe")
 EXPORT = os.environ.get("FD_EXPORT") or os.path.join(ROOT, "build", "export")
 DBDIR = os.environ.get("FD_DB") or os.path.join(ROOT, "build", "db")
-CLANG = os.path.join(ROOT, "toolchain", "LLVM-19.1.7-macOS-ARM64", "bin", "clang")
+
+
+# clang 19.1.7: FD_CLANG, the toolchain unpacked in the repo, else LLVM's default install directory.
+def _find_clang():
+    exe = ".exe" if os.name == "nt" else ""
+    candidates = [
+        os.environ.get("FD_CLANG"),
+        os.path.join(ROOT, "toolchain", "LLVM-19.1.7-macOS-ARM64", "bin", "clang" + exe),
+        *sorted(glob.glob(os.path.join(ROOT, "toolchain", "LLVM-19.1.7*", "bin", "clang" + exe))),
+        r"C:\Program Files\LLVM\bin\clang.exe" if os.name == "nt" else None,
+    ]
+    for path in candidates:
+        if path and os.path.isfile(path):
+            return path
+    return os.path.join(ROOT, "toolchain", "LLVM-19.1.7-macOS-ARM64", "bin", "clang")
+
+
+CLANG = _find_clang()
+LLVM_BIN = os.path.dirname(CLANG)
 INCLUDE = os.path.join(ROOT, "include")
 
 BASE_FLAGS = ["--target=x86_64-pc-windows-msvc", "-std=gnu17", "-c", "-w", "-ffunction-sections",
