@@ -171,6 +171,47 @@ FD_INLINE uint128_t insert128(uint128_t a, uint128_t b, unsigned lo, unsigned bi
 
 /* ---- per standard width ---- */
 
+#if defined(__clang__) || defined(__GNUC__)
+#define FD_INT_BITS(W, U)                                                                          \
+    FD_INLINE U popcnt##W(U a) {                                                                 \
+        return (U)(W <= 32 ? __builtin_popcount((uint32_t)a) : __builtin_popcountll((uint64_t)a)); \
+    }                                                                                            \
+    FD_INLINE U clz##W(U a) {                                                                    \
+        return a == 0 ? (U)W                                                                     \
+            : (U)(W <= 32 ? __builtin_clz((uint32_t)a) - (32 - W) : __builtin_clzll((uint64_t)a)); \
+    }                                                                                            \
+    FD_INLINE U ctz##W(U a) {                                                                    \
+        return a == 0 ? (U)W                                                                     \
+            : (U)(W <= 32 ? __builtin_ctz((uint32_t)a) : __builtin_ctzll((uint64_t)a));          \
+    }                                                                                            \
+    FD_INLINE U bswap##W(U a) {                                                                  \
+        return W == 8 ? a : W == 16 ? (U)__builtin_bswap16((uint16_t)a)                          \
+            : W == 32 ? (U)__builtin_bswap32((uint32_t)a) : (U)__builtin_bswap64((uint64_t)a);   \
+    }
+#else
+#define FD_INT_BITS(W, U)                                                                          \
+    FD_INLINE U popcnt##W(U a) {                                                                 \
+        U n = 0;                                                                                 \
+        for (; a; a &= (U)(a - 1)) n++;                                                          \
+        return n;                                                                                \
+    }                                                                                            \
+    FD_INLINE U clz##W(U a) {                                                                    \
+        U n = 0;                                                                                 \
+        for (U bit = (U)1 << (W - 1); bit && !(a & bit); bit >>= 1) n++;                        \
+        return n;                                                                                \
+    }                                                                                            \
+    FD_INLINE U ctz##W(U a) {                                                                    \
+        U n = 0;                                                                                 \
+        for (U bit = 1; bit && !(a & bit); bit = (U)(bit << 1)) n++;                            \
+        return n;                                                                                \
+    }                                                                                            \
+    FD_INLINE U bswap##W(U a) {                                                                  \
+        U r = 0;                                                                                 \
+        for (int i = 0; i < W / 8; i++) r = (U)(r << 8 | ((U)(a >> (8 * i)) & 0xff));           \
+        return r;                                                                                \
+    }
+#endif
+
 #define FD_INT(W, U, S)                                                                            \
     FD_INLINE U shl##W(U a, uint128_t n) { return n >= W ? 0 : (U)(a << n); }                    \
     FD_INLINE U lshr##W(U a, uint128_t n) { return n >= W ? 0 : (U)(a >> n); }                   \
@@ -199,26 +240,7 @@ FD_INLINE uint128_t insert128(uint128_t a, uint128_t b, unsigned lo, unsigned bi
         if ((S)((a ^ b) & (a ^ d)) < 0) return (S)a < 0 ? (U)1 << (W - 1) : ((U)1 << (W - 1)) - 1; \
         return d;                                                                                \
     }                                                                                            \
-    FD_INLINE U popcnt##W(U a) {                                                                 \
-        U n = 0;                                                                                 \
-        for (; a; a &= (U)(a - 1)) n++;                                                          \
-        return n;                                                                                \
-    }                                                                                            \
-    FD_INLINE U clz##W(U a) {                                                                    \
-        U n = 0;                                                                                 \
-        for (U bit = (U)1 << (W - 1); bit && !(a & bit); bit >>= 1) n++;                        \
-        return n;                                                                                \
-    }                                                                                            \
-    FD_INLINE U ctz##W(U a) {                                                                    \
-        U n = 0;                                                                                 \
-        for (U bit = 1; bit && !(a & bit); bit = (U)(bit << 1)) n++;                            \
-        return n;                                                                                \
-    }                                                                                            \
-    FD_INLINE U bswap##W(U a) {                                                                  \
-        U r = 0;                                                                                 \
-        for (int i = 0; i < W / 8; i++) r = (U)(r << 8 | ((U)(a >> (8 * i)) & 0xff));           \
-        return r;                                                                                \
-    }                                                                                            \
+    FD_INT_BITS(W, U)                                                                            \
     FD_INLINE bool add_carry_u##W(U a, U b) { return (U)(a + b) < a; }                          \
     FD_INLINE bool adc_carry_u##W(U a, U b, bool c) {                                            \
         U s = (U)(a + b);                                                                        \

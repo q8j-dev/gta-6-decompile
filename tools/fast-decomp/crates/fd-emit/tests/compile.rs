@@ -1049,6 +1049,40 @@ fn vector_helpers_compile_to_their_instructions() {
 }
 
 #[test]
+fn bit_count_helpers_compile_to_their_instructions() {
+    let clang = std::env::var("FD_CLANG").unwrap_or_else(|_| "clang".to_string());
+    let probe = Command::new(&clang).args(["--target=x86_64-pc-windows-msvc", "--version"]).output();
+    if !probe.is_ok_and(|o| o.status.success()) {
+        println!("no clang for x86-64: skipping");
+        return;
+    }
+    let dir = scratch_dir("bit_count_helpers");
+    let source = "#include \"fd_prelude.h\"\n\
+        uint32_t f_ctz32(uint32_t a) { return ctz32(a); }\n\
+        uint64_t f_ctz64(uint64_t a) { return ctz64(a); }\n\
+        uint32_t f_clz32(uint32_t a) { return clz32(a); }\n\
+        uint64_t f_clz64(uint64_t a) { return clz64(a); }\n\
+        uint32_t f_pop32(uint32_t a) { return popcnt32(a); }\n\
+        uint64_t f_pop64(uint64_t a) { return popcnt64(a); }\n\
+        uint32_t f_bswap32(uint32_t a) { return bswap32(a); }\n\
+        uint64_t f_bswap64(uint64_t a) { return bswap64(a); }\n\
+        uint8_t f_clz8(uint8_t a) { return clz8(a); }\n\
+        uint16_t f_bswap16(uint16_t a) { return bswap16(a); }\n";
+    std::fs::write(dir.join("bits.c"), source).unwrap();
+    let out = Command::new(&clang)
+        .current_dir(&dir)
+        .args(["--target=x86_64-pc-windows-msvc", "-march=znver2", "-Os", "-std=gnu17", "-S", "-o", "-", "bits.c"])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let asm = String::from_utf8_lossy(&out.stdout);
+    for insn in ["tzcntl", "tzcntq", "lzcntl", "lzcntq", "popcntl", "popcntq", "bswapl", "bswapq"] {
+        assert!(asm.contains(insn), "{insn} missing:\n{asm}");
+    }
+    assert!(!asm.contains("call"), "{asm}");
+}
+
+#[test]
 fn every_clobbered_register_name_is_declared() {
     let clang = std::env::var("FD_CLANG").unwrap_or_else(|_| "clang".to_string());
     let probe = Command::new(&clang).args(["--target=x86_64-pc-windows-msvc", "--version"]).output();
