@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Decompile</title>
+<meta name="description" content="A matching decompilation of Grand Theft Auto VI's Xbox Series executable: 441,667 functions as C that compiles, each compared with the original.">
+<meta name="theme-color" content="#1a0b2e">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#scores">Scores</a></li>
+        <li><a href="#examples">Example</a></li>
+        <li><a href="#folders">Folders</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+        <li><a href="https://github.com/q8j-dev/gta-6-decompile">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="band" id="top">
+  <div class="wrap">
+    <section class="intro">
+      <img class="intro-logo" src="logo-mark.svg" alt="GTA VI Decompile" width="486" height="285">
+      <div class="intro-text">
+      <h1>Grand Theft Auto&nbsp;VI, decompiled</h1>
+      </div>
+      <div class="intro-body">
+      <p class="lead">A matching decompilation of <code>game_scarlett_master.exe</code>, the Xbox Series build. Every function is turned into C, rebuilt with clang 19.1.7 and compared instruction by instruction with the original.</p>
+      <p class="status">As of 7 December 2026, all <strong>441,667</strong> functions compile. <strong>169,625</strong> of them, 38.4%, match the original byte for byte. The average similarity is <strong>75.3%</strong>.</p>
+      <p class="links"><a href="https://github.com/q8j-dev/gta-6-decompile">Browse the source on GitHub</a></p>
+      <p class="contribute">You're welcome to <a href="https://github.com/q8j-dev/gta-6-decompile/pulls">open a pull request</a> to contribute.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="examples" id="examples" aria-label="Example function">
+      <p class="caption">One function from the tree. The C is what fast-decomp wrote. Below it, the original instructions sit beside the ones clang builds from that C, with differences shaded.</p>
+
+    <figure class="viewer" aria-label="A decompiled function compared with the original">
+      <div class="file"><span class="file-path">americas/src/sub_story/game/renderer/renderer_145791fb0.c</span><span class="file-score">89.5% similar</span></div>
+      <pre class="source"><code><span class="t">uint64_t</span> <span class="n">sub_145791fb0</span>(<span class="k">struct</span> <span class="n">s_145791fb0_0</span> *a1, <span class="t">uint8_t</span> a2)
+{
+    <span class="k">struct</span> <span class="n">s_1418a3020_0</span> *v1;
+    <span class="k">struct</span> <span class="n">s_145791ff0_0</span> *v2;
+
+    a1-&gt;f0x1d6_16 = <span class="i">0</span>;
+    v1 = (<span class="k">struct</span> <span class="n">s_1418a3020_0</span> *)a1-&gt;f0x10_64;
+    v2 = (<span class="k">struct</span> <span class="n">s_145791ff0_0</span> *)<span class="n">sub_1418a3020</span>(v1, a1-&gt;f0xd0_32);
+    <span class="k">if</span> (v2 == <span class="k">NULL</span>) {
+        <span class="k">return</span>   (<span class="t">uint64_t</span>)v2;
+    }
+    <span class="k">return</span> ((<span class="t">uint64_t</span> (*)(<span class="t">FD_ANYARGS</span>))<span class="n">sub_145791ff0</span>)(v2, a2);
+}</code></pre>
+      <div class="asm" role="table" aria-label="Original and recompiled instructions">
+        <div class="asm-head" role="row"><span role="columnheader">Original</span><span role="columnheader">Recompiled</span></div>
+        <div class="asm-body"><div class="row"><code class="cell"><span class="m">push</span> <span class="r">rbx</span></code><code class="cell"><span class="m">push</span> <span class="r">rbx</span></code></div><div class="row"><code class="cell"><span class="m">sub</span> <span class="r">rsp</span>, <span class="i">0x20</span></code><code class="cell"><span class="m">sub</span> <span class="r">rsp</span>, <span class="i">0x20</span></code></div><div class="row"><code class="cell"><span class="m">mov</span> word ptr [<span class="r">rcx</span> + <span class="i">0x1d6</span>], 0</code><code class="cell"><span class="m">mov</span> word ptr [<span class="r">rcx</span> + <span class="i">0x1d6</span>], 0</code></div><div class="row"><code class="cell"><span class="m">mov</span> <span class="r">ebx</span>, <span class="r">edx</span></code><code class="cell"><span class="m">mov</span> <span class="r">ebx</span>, <span class="r">edx</span></code></div><div class="row"><code class="cell"><span class="m">mov</span> <span class="r">rax</span>, qword ptr [<span class="r">rcx</span> + <span class="i">0x10</span>]</code><code class="cell"><span class="m">mov</span> <span class="r">rax</span>, qword ptr [<span class="r">rcx</span> + <span class="i">0x10</span>]</code></div><div class="row"><code class="cell"><span class="m">mov</span> <span class="r">edx</span>, dword ptr [<span class="r">rcx</span> + <span class="i">0xd0</span>]</code><code class="cell"><span class="m">mov</span> <span class="r">edx</span>, dword ptr [<span class="r">rcx</span> + <span class="i">0xd0</span>]</code></div><div class="row"><code class="cell"><span class="m">mov</span> <span class="r">rcx</span>, <span class="r">rax</span></code><code class="cell"><span class="m">mov</span> <span class="r">rcx</span>, <span class="r">rax</span></code></div><div class="row"><code class="cell"><span class="m">call</span> <span class="n">sub_1418a3020</span></code><code class="cell"><span class="m">call</span> <span class="n">sub_1418a3020</span></code></div><div class="row"><code class="cell"><span class="m">test</span> <span class="r">rax</span>, <span class="r">rax</span></code><code class="cell"><span class="m">test</span> <span class="r">rax</span>, <span class="r">rax</span></code></div><div class="row"><code class="cell"><span class="m">je</span> <span class="i">+6</span></code><code class="cell"><span class="m">je</span> <span class="i">+6</span></code></div><div class="row diff"><code class="cell"></code><code class="cell"><span class="m">movzx</span> <span class="r">edx</span>, <span class="r">bl</span></code></div><div class="row"><code class="cell"><span class="m">mov</span> <span class="r">rcx</span>, <span class="r">rax</span></code><code class="cell"><span class="m">mov</span> <span class="r">rcx</span>, <span class="r">rax</span></code></div><div class="row diff"><code class="cell"><span class="m">mov</span> <span class="r">edx</span>, <span class="r">ebx</span></code><code class="cell"></code></div><div class="row"><code class="cell"><span class="m">add</span> <span class="r">rsp</span>, <span class="i">0x20</span></code><code class="cell"><span class="m">add</span> <span class="r">rsp</span>, <span class="i">0x20</span></code></div><div class="row"><code class="cell"><span class="m">pop</span> <span class="r">rbx</span></code><code class="cell"><span class="m">pop</span> <span class="r">rbx</span></code></div><div class="row"><code class="cell"><span class="m">jmp</span> <span class="n">sub_145791ff0</span></code><code class="cell"><span class="m">jmp</span> <span class="n">sub_145791ff0</span></code></div><div class="row diff"><code class="cell"><span class="m">nop</span></code><code class="cell"><span class="m">xor</span> <span class="r">eax</span>, <span class="r">eax</span></code></div><div class="row"><code class="cell"><span class="m">add</span> <span class="r">rsp</span>, <span class="i">0x20</span></code><code class="cell"><span class="m">add</span> <span class="r">rsp</span>, <span class="i">0x20</span></code></div><div class="row"><code class="cell"><span class="m">pop</span> <span class="r">rbx</span></code><code class="cell"><span class="m">pop</span> <span class="r">rbx</span></code></div><div class="row"><code class="cell"><span class="m">ret</span></code><code class="cell"><span class="m">ret</span></code></div></div>
+      </div>
+      <figcaption class="note">Two lines differ. Our build zero-extends the <code>uint8_t</code> argument again and clears <code>eax</code> on the null path, where the original reuses the zero already in <code>rax</code>.</figcaption>
+    </figure>
+    </section>
+
+    <section class="section" id="scores" aria-labelledby="scores-h">
+      <div class="side">
+        <h2 id="scores-h">Scores</h2>
+        <p>Similarity compares the instructions of each function with addresses masked, so 100% means the same instructions in the same order. Byte for byte also needs the same encodings.</p>
+      </div>
+      <figure class="hist">
+        <figcaption>Functions by similarity score</figcaption>
+        <ol class="bars"><li class="bar" style="--h:1.60%;--i:0" tabindex="0" aria-label="2,718 functions score 0 to 9%"><span class="bar-fill"></span><span class="tip">2,718</span><span class="bar-label"><span class="full">0–9</span><span class="short">0</span></span></li><li class="bar" style="--h:5.25%;--i:1" tabindex="0" aria-label="8,914 functions score 10 to 19%"><span class="bar-fill"></span><span class="tip">8,914</span><span class="bar-label"><span class="full">10–19</span><span class="short">10</span></span></li><li class="bar" style="--h:11.31%;--i:2" tabindex="0" aria-label="19,222 functions score 20 to 29%"><span class="bar-fill"></span><span class="tip">19,222</span><span class="bar-label"><span class="full">20–29</span><span class="short">20</span></span></li><li class="bar" style="--h:16.43%;--i:3" tabindex="0" aria-label="27,917 functions score 30 to 39%"><span class="bar-fill"></span><span class="tip">27,917</span><span class="bar-label"><span class="full">30–39</span><span class="short">30</span></span></li><li class="bar" style="--h:19.56%;--i:4" tabindex="0" aria-label="33,235 functions score 40 to 49%"><span class="bar-fill"></span><span class="tip">33,235</span><span class="bar-label"><span class="full">40–49</span><span class="short">40</span></span></li><li class="bar" style="--h:22.30%;--i:5" tabindex="0" aria-label="37,891 functions score 50 to 59%"><span class="bar-fill"></span><span class="tip">37,891</span><span class="bar-label"><span class="full">50–59</span><span class="short">50</span></span></li><li class="bar" style="--h:24.07%;--i:6" tabindex="0" aria-label="40,905 functions score 60 to 69%"><span class="bar-fill"></span><span class="tip">40,905</span><span class="bar-label"><span class="full">60–69</span><span class="short">60</span></span></li><li class="bar" style="--h:21.49%;--i:7" tabindex="0" aria-label="36,518 functions score 70 to 79%"><span class="bar-fill"></span><span class="tip">36,518</span><span class="bar-label"><span class="full">70–79</span><span class="short">70</span></span></li><li class="bar" style="--h:22.31%;--i:8" tabindex="0" aria-label="37,909 functions score 80 to 89%"><span class="bar-fill"></span><span class="tip">37,909</span><span class="bar-label"><span class="full">80–89</span><span class="short">80</span></span></li><li class="bar" style="--h:15.60%;--i:9" tabindex="0" aria-label="26,508 functions score 90 to 99%"><span class="bar-fill"></span><span class="tip">26,508</span><span class="bar-label"><span class="full">90–99</span><span class="short">90</span></span></li><li class="bar top" style="--h:100.00%;--i:10" tabindex="0" aria-label="169,930 functions score 100%, 169,625 of them byte for byte"><span class="bar-fill"></span><span class="tip">169,930</span><span class="bar-label"><span class="full">100</span><span class="short">100</span></span></li></ol>
+        <p class="axis">Score, %</p>
+        <details class="table-view">
+          <summary>Show as a table</summary>
+          <table>
+            <thead><tr><th scope="col">Score</th><th scope="col">Functions</th></tr></thead>
+            <tbody><tr><th scope="row">0–9%</th><td>2,718</td></tr><tr><th scope="row">10–19%</th><td>8,914</td></tr><tr><th scope="row">20–29%</th><td>19,222</td></tr><tr><th scope="row">30–39%</th><td>27,917</td></tr><tr><th scope="row">40–49%</th><td>33,235</td></tr><tr><th scope="row">50–59%</th><td>37,891</td></tr><tr><th scope="row">60–69%</th><td>40,905</td></tr><tr><th scope="row">70–79%</th><td>36,518</td></tr><tr><th scope="row">80–89%</th><td>37,909</td></tr><tr><th scope="row">90–99%</th><td>26,508</td></tr><tr><th scope="row">100%</th><td>169,930</td></tr></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+
+    <section class="section stack" id="folders" aria-labelledby="folders-h">
+      <div class="side">
+        <h2 id="folders-h">Folders</h2>
+        <p>The PDB path gives the root, <code>X:/americas/src/sub_story/game</code>. Folders marked confirmed come from source paths left in the binary. The rest are inferred from the strings, imports and classes each file uses.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="folders">
+          <thead>
+            <tr><th scope="col">Folder</th><th scope="col" class="numcell">Functions</th><th scope="col" class="numcell">Byte for byte</th><th scope="col">Average similarity</th></tr>
+          </thead>
+          <tbody><tr><th scope="row"><code>game/renderer</code></th><td class="numcell">52,649</td><td class="numcell">19,238</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:74.32%"></span></span><span class="sim-val">74.3%</span></td></tr><tr><th scope="row"><code>game/peds</code></th><td class="numcell">45,693</td><td class="numcell">16,282</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:74.16%"></span></span><span class="sim-val">74.2%</span></td></tr><tr><th scope="row"><code>game/audio</code></th><td class="numcell">44,734</td><td class="numcell">17,499</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:74.99%"></span></span><span class="sim-val">75.0%</span></td></tr><tr><th scope="row"><code>game/task</code></th><td class="numcell">42,701</td><td class="numcell">15,545</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:73.71%"></span></span><span class="sim-val">73.7%</span></td></tr><tr><th scope="row"><code>game/network</code></th><td class="numcell">34,739</td><td class="numcell">13,868</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:76.49%"></span></span><span class="sim-val">76.5%</span></td></tr><tr><th scope="row"><code>game/streaming</code></th><td class="numcell">26,342</td><td class="numcell">11,399</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:78.91%"></span></span><span class="sim-val">78.9%</span></td></tr><tr><th scope="row"><code>game/scene</code></th><td class="numcell">22,900</td><td class="numcell">9,005</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:74.99%"></span></span><span class="sim-val">75.0%</span></td></tr><tr><th scope="row"><code>game/physics</code></th><td class="numcell">20,674</td><td class="numcell">7,134</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:72.25%"></span></span><span class="sim-val">72.2%</span></td></tr><tr><th scope="row"><code>game/frontend</code></th><td class="numcell">19,073</td><td class="numcell">8,951</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:80.89%"></span></span><span class="sim-val">80.9%</span></td></tr><tr><th scope="row"><code>game/system</code></th><td class="numcell">18,022</td><td class="numcell">6,258</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:72.76%"></span></span><span class="sim-val">72.8%</span></td></tr><tr><th scope="row"><code>game/vehicles</code></th><td class="numcell">16,265</td><td class="numcell">6,827</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:76.63%"></span></span><span class="sim-val">76.6%</span></td></tr><tr><th scope="row"><code>game/animation</code></th><td class="numcell">16,176</td><td class="numcell">6,946</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:77.83%"></span></span><span class="sim-val">77.8%</span></td></tr><tr><th scope="row"><code>game/camera</code></th><td class="numcell">15,400</td><td class="numcell">5,164</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:72.49%"></span></span><span class="sim-val">72.5%</span></td></tr><tr><th scope="row"><code>game/script</code></th><td class="numcell">14,849</td><td class="numcell">5,784</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:76.61%"></span></span><span class="sim-val">76.6%</span></td></tr><tr><th scope="row"><code>game/control</code></th><td class="numcell">9,269</td><td class="numcell">3,679</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:77.07%"></span></span><span class="sim-val">77.1%</span></td></tr><tr><th scope="row"><code>game/stats</code></th><td class="numcell">9,178</td><td class="numcell">3,510</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:74.76%"></span></span><span class="sim-val">74.8%</span></td></tr><tr><th scope="row"><code>game/text</code></th><td class="numcell">8,802</td><td class="numcell">3,754</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:78.83%"></span></span><span class="sim-val">78.8%</span></td></tr><tr><th scope="row"><code>game/vfx</code></th><td class="numcell">7,883</td><td class="numcell">2,824</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:73.40%"></span></span><span class="sim-val">73.4%</span></td></tr><tr><th scope="row"><code>game/weapons</code></th><td class="numcell">6,604</td><td class="numcell">2,929</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:79.80%"></span></span><span class="sim-val">79.8%</span></td></tr><tr><th scope="row"><code>3rdparty/scaleform</code></th><td class="numcell">5,910</td><td class="numcell">1,925</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:72.23%"></span></span><span class="sim-val">72.2%</span></td></tr><tr><th scope="row"><code>__w/1/s/Source</code><span class="tag">confirmed</span></th><td class="numcell">2,161</td><td class="numcell">555</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:61.55%"></span></span><span class="sim-val">61.5%</span></td></tr><tr><th scope="row"><code>3rdparty/tls</code></th><td class="numcell">715</td><td class="numcell">148</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:64.75%"></span></span><span class="sim-val">64.8%</span></td></tr><tr><th scope="row"><code>game/SaveLoad</code></th><td class="numcell">543</td><td class="numcell">149</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:75.56%"></span></span><span class="sim-val">75.6%</span></td></tr><tr><th scope="row"><code>linker/import_thunks.c</code><span class="tag">linker</span></th><td class="numcell">216</td><td class="numcell">216</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:100.00%"></span></span><span class="sim-val">100.0%</span></td></tr><tr><th scope="row"><code>code/xbox/breakpad</code><span class="tag">confirmed</span></th><td class="numcell">101</td><td class="numcell">2</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:31.68%"></span></span><span class="sim-val">31.7%</span></td></tr><tr><th scope="row"><code>3rdparty/zlib</code></th><td class="numcell">25</td><td class="numcell">3</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:44.83%"></span></span><span class="sim-val">44.8%</span></td></tr><tr><th scope="row"><code>linker/import_tail_calls.c</code><span class="tag">linker</span></th><td class="numcell">24</td><td class="numcell">24</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:100.00%"></span></span><span class="sim-val">100.0%</span></td></tr><tr><th scope="row"><code>3rdparty/bink</code></th><td class="numcell">19</td><td class="numcell">7</td><td class="simcell"><span class="sim" aria-hidden="true"><span class="sim-bar" style="--w:82.10%"></span></span><span class="sim-val">82.1%</span></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-h">
+      <div class="side">
+        <h2 id="method-h">Method</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>Export.</strong> Every function in <code>.text</code> is found and exported with its machine code, callers and callees.</li>
+        <li><strong>Decompile.</strong> <a href="https://github.com/DimitriFourny/fast-decomp">fast-decomp</a> lifts each function to C. Our fork adds classes from RTTI and vtables, vector types and the Windows x64 calling convention.</li>
+        <li><strong>Lay out the source.</strong> Functions are grouped into translation units by their order in <code>.text</code> and written to files under the original root, in address order.</li>
+        <li><strong>Compile and compare.</strong> Each file is built with clang 19.1.7 and <code>-Os -march=znver2</code>, then each function is diffed against the original with relocations masked.</li>
+        <li><strong>Tune.</strong> A tuner tries small source edits, such as branch hints and statement order, and keeps any edit that raises the score.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="toolchain" aria-labelledby="toolchain-h">
+      <div class="side">
+        <h2 id="toolchain-h">The original build</h2>
+        <p>Read from the executable's <code>.xbld</code> section, its debug directory and the instructions it uses.</p>
+      </div>
+      <dl class="specs">
+        <div><dt>Compiler</dt><dd>clang 19.1.7, RSG-LLVM 0.0.105</dd></div>
+        <div><dt>SDK</dt><dd>Microsoft GDK, April 2026 Update 5 (10.0.26100.7901)</dd></div>
+        <div><dt>Target CPU</dt><dd>Zen 2 with AVX2, FMA, BMI2 and F16C, inferred from the instructions</dd></div>
+        <div><dt>Linked</dt><dd>13 November 2026</dd></div>
+        <div><dt>PDB path</dt><dd><code>X:/americas/src/sub_story/game/vs_project/Gaming.Xbox.Scarlett.x64/Build/master/game_scarlett_master.pdb</code></dd></div>
+        <div><dt>Our compiler</dt><dd>Upstream LLVM 19.1.7, <code>-Os -march=znver2 -fno-inline-functions</code></dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="leftover" aria-labelledby="leftover-h">
+      <div class="side">
+        <h2 id="leftover-h">What's left</h2>
+        <p>The original was built with Rockstar's clang fork and, judging by its block layout, with profile-guided optimization. Upstream clang allocates registers and orders blocks differently, so a function can do the same work and still score lower.</p>
+      </div>
+      <figure class="leftover">
+        <figcaption>Main difference left in each of 160,693 tuned functions below 100%</figcaption>
+        <ul><li><span class="lo-name">Register allocation</span><span class="lo-track"><span class="lo-bar" style="--w:100.00%"></span></span><span class="lo-val">96,655</span></li><li><span class="lo-name">Instruction selection</span><span class="lo-track"><span class="lo-bar" style="--w:26.55%"></span></span><span class="lo-val">25,661</span></li><li><span class="lo-name">Block layout</span><span class="lo-track"><span class="lo-bar" style="--w:20.63%"></span></span><span class="lo-val">19,937</span></li><li><span class="lo-name">Vector and float code</span><span class="lo-track"><span class="lo-bar" style="--w:18.36%"></span></span><span class="lo-val">17,744</span></li><li><span class="lo-name">Calls and tail calls</span><span class="lo-track"><span class="lo-bar" style="--w:0.72%"></span></span><span class="lo-val">696</span></li></ul>
+      </figure>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-h">
+      <div class="side">
+        <h2 id="changelog-h">Decompiler changes</h2>
+        <p>39 changes to fast-decomp and its C prelude so far. These are the latest ten.</p>
+        <p><a href="https://github.com/q8j-dev/gta-6-decompile/commits/main">All commits</a></p>
+      </div>
+      <ol class="log"><li><time>7 Dec</time><p>Pass the low bits of a vector argument as a float, not a converted integer</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/e6e532b87e">e6e532b</a></li><li><time>7 Dec</time><p>Plain truncating float conversions and undefined values without calls</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/a93df3c7e3">a93df3c</a></li><li><time>7 Dec</time><p>Return floats loaded through rax and hand floats on through wrappers as floats</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/01a07f08c0">01a07f0</a></li><li><time>6 Dec</time><p>Add class records that name a class by its vtable address</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/25961e75ca">25961e7</a></li><li><time>6 Dec</time><p>Add --branch-hints to mark branches laid out of line as unlikely</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/afc617348d">afc6173</a></li><li><time>5 Dec</time><p>Keep a returned first argument as the result for clang code</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/0a1a7d668e">0a1a7d6</a></li><li><time>5 Dec</time><p>Give untyped calls read in their low bits a narrow return type</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/3d9f5d0f35">3d9f5d0</a></li><li><time>5 Dec</time><p>Print locked read-modify-writes and memory exchanges as atomic operations</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/952357bbc1">952357b</a></li><li><time>5 Dec</time><p>Skip trailing argument registers the code already used for other work</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/7bedc5144c">7bedc51</a></li><li><time>5 Dec</time><p>Hold values with --keep-order only across calls, not stores</p><a class="hash" href="https://github.com/q8j-dev/gta-6-decompile/commit/30b8dc73c6">30b8dc7</a></li></ol>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+    <a href="https://github.com/q8j-dev/gta-6-decompile">Source on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

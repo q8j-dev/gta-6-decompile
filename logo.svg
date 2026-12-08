@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="360">
+      <stop offset="0" stop-color="#1b74e4"/>
+      <stop offset="0.3" stop-color="#7a5ad0"/>
+      <stop offset="0.55" stop-color="#e03aa8"/>
+      <stop offset="0.8" stop-color="#fb5a73"/>
+      <stop offset="1" stop-color="#fd8a3c"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(15.4 30) scale(0.94)">
+    <g stroke="#1a0b2e" stroke-width="74">
+      <path d="M148 124 L36 238 L144 352"/>
+      <path d="M276 142 L236 334"/>
+      <path d="M366 124 L478 238 L370 352"/>
+    </g>
+    <g stroke="#5b2fa3" stroke-width="56">
+      <path d="M148 124 L36 238 L144 352"/>
+      <path d="M276 142 L236 334"/>
+      <path d="M366 124 L478 238 L370 352"/>
+    </g>
+    <g stroke="url(#sun)" stroke-width="36">
+      <path d="M148 124 L36 238 L144 352"/>
+      <path d="M276 142 L236 334"/>
+      <path d="M366 124 L478 238 L370 352"/>
+    </g>
+  </g>
+</svg>
